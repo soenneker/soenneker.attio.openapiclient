@@ -107,6 +107,10 @@ namespace Soenneker.Attio.OpenApiClient.Models
         #pragma warning disable CS1591
         Mxn,
         #pragma warning restore CS1591
+        [EnumMember(Value = "MAD")]
+        #pragma warning disable CS1591
+        Mad,
+        #pragma warning restore CS1591
         [EnumMember(Value = "NTD")]
         #pragma warning disable CS1591
         Ntd,
