@@ -21,6 +21,8 @@ namespace Soenneker.Attio.OpenApiClient.Models
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("upsert_result") is null) { _explicitNullValueUpsertResult = default!; _explicitNullProperties?.Remove("upsert_result"); }
+            else if (parseNode.GetChildNode("upsert_result") is { } nullNodeUpsertResult && nullNodeUpsertResult.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpsertResult = null;
             if (parseNode.GetChildNode("values") is null) { _explicitNullValueValues = default!; _explicitNullProperties?.Remove("values"); }
             else if (parseNode.GetChildNode("values") is { } nullNodeValues && nullNodeValues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Values = null;
             if (parseNode.GetChildNode("web_url") is null) { _explicitNullValueWebUrl = default!; _explicitNullProperties?.Remove("web_url"); }
@@ -49,6 +51,9 @@ namespace Soenneker.Attio.OpenApiClient.Models
         public global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataId Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataId _explicitNullValueId = default!;
 #endif
+        /// <summary>Whether the upsert created a new resource (`created`), updated an existing one (`updated`), or matched an existing one that already had the supplied values (`unchanged`).</summary>
+        public global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataUpsertResult? UpsertResult { get => _explicitNullValueUpsertResult; set { _explicitNullValueUpsertResult = value; AdditionalData?.Remove("upsert_result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upsert_result"); else _explicitNullProperties?.Remove("upsert_result"); } }
+        private global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataUpsertResult? _explicitNullValueUpsertResult = default!;
         /// <summary>An object with `attribute_slug` keys, and an array of value objects as the values. Attributes slugs (for example `person` or `primary_email_address`) can be used, including custom attribute slugs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -92,10 +97,11 @@ namespace Soenneker.Attio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetObjectValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataId>(global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataId.CreateFromDiscriminatorValue); } },
+                { "upsert_result", n => { var parsed = n.GetEnumValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataUpsertResult>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueUpsertResult = default; _explicitNullProperties?.Remove("upsert_result"); AdditionalData["upsert_result"] = unknown; } else { UpsertResult = parsed; AdditionalData.Remove("upsert_result"); } } },
                 { "values", n => { Values = n.GetObjectValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataValues>(global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataValues.CreateFromDiscriminatorValue); } },
                 { "web_url", n => { WebUrl = n.GetStringValue(); } },
             };
@@ -109,6 +115,7 @@ namespace Soenneker.Attio.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteObjectValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataId>("id", Id);
+            writer.WriteEnumValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataUpsertResult>("upsert_result", UpsertResult);
             writer.WriteObjectValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ObjectsUsersRecords200ResponseDataValues>("values", Values);
             writer.WriteStringValue("web_url", WebUrl);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

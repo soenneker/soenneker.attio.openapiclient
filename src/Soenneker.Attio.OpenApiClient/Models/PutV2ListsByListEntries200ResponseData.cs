@@ -27,6 +27,8 @@ namespace Soenneker.Attio.OpenApiClient.Models
             else if (parseNode.GetChildNode("parent_object") is { } nullNodeParentObject && nullNodeParentObject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParentObject = null;
             if (parseNode.GetChildNode("parent_record_id") is null) { _explicitNullValueParentRecordId = default!; _explicitNullProperties?.Remove("parent_record_id"); }
             else if (parseNode.GetChildNode("parent_record_id") is { } nullNodeParentRecordId && nullNodeParentRecordId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParentRecordId = null;
+            if (parseNode.GetChildNode("upsert_result") is null) { _explicitNullValueUpsertResult = default!; _explicitNullProperties?.Remove("upsert_result"); }
+            else if (parseNode.GetChildNode("upsert_result") is { } nullNodeUpsertResult && nullNodeUpsertResult.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpsertResult = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -74,6 +76,9 @@ namespace Soenneker.Attio.OpenApiClient.Models
         /// <summary>A UUID identifying the record that is parent of the list entry.</summary>
         public Guid? ParentRecordId { get => _explicitNullValueParentRecordId; set { _explicitNullValueParentRecordId = value; AdditionalData?.Remove("parent_record_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parent_record_id"); else _explicitNullProperties?.Remove("parent_record_id"); } }
         private Guid? _explicitNullValueParentRecordId = default!;
+        /// <summary>Whether the upsert created a new resource (`created`), updated an existing one (`updated`), or matched an existing one that already had the supplied values (`unchanged`).</summary>
+        public global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataUpsertResult? UpsertResult { get => _explicitNullValueUpsertResult; set { _explicitNullValueUpsertResult = value; AdditionalData?.Remove("upsert_result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upsert_result"); else _explicitNullProperties?.Remove("upsert_result"); } }
+        private global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataUpsertResult? _explicitNullValueUpsertResult = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseData"/> and sets the default values.
         /// </summary>
@@ -97,13 +102,14 @@ namespace Soenneker.Attio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "entry_values", n => { EntryValues = n.GetObjectValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataEntryValues>(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataEntryValues.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetObjectValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataId>(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataId.CreateFromDiscriminatorValue); } },
                 { "parent_object", n => { ParentObject = n.GetStringValue(); } },
                 { "parent_record_id", n => { ParentRecordId = n.GetGuidValue(); } },
+                { "upsert_result", n => { var parsed = n.GetEnumValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataUpsertResult>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueUpsertResult = default; _explicitNullProperties?.Remove("upsert_result"); AdditionalData["upsert_result"] = unknown; } else { UpsertResult = parsed; AdditionalData.Remove("upsert_result"); } } },
             };
         }
         /// <summary>
@@ -118,6 +124,7 @@ namespace Soenneker.Attio.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataId>("id", Id);
             writer.WriteStringValue("parent_object", ParentObject);
             writer.WriteGuidValue("parent_record_id", ParentRecordId);
+            writer.WriteEnumValue<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200ResponseDataUpsertResult>("upsert_result", UpsertResult);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -15275,7 +15275,7 @@
       },
       "put": {
         "summary": "Upsert a record",
-        "description": "Use this endpoint to create or update people, companies and other records. A matching attribute is used to search for existing records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create record endpoint](/rest-api/endpoint-reference/records/create-a-record).\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update people, companies and other records. A matching attribute is used to search for existing records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create record endpoint](/rest-api/endpoint-reference/records/create-a-record).\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "tags": [
           "Records"
         ],
@@ -15306,6 +15306,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -17345,13 +17359,24 @@
                             }
                           },
                           "description": "A record type with an attribute \u0060api_slug\u0060 as the key, and an array of value objects as the values."
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
                         "web_url",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -33991,7 +34016,7 @@
       },
       "put": {
         "summary": "Upsert an activity record",
-        "description": "Use this endpoint to create or update an activity record. A matching attribute is used to search for existing activity records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create activity record endpoint](/rest-api/endpoint-reference/activity-records/create-an-activity-record).\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060activity_record:read-write\u0060, \u0060activity_configuration:read\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update an activity record. A matching attribute is used to search for existing activity records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create activity record endpoint](/rest-api/endpoint-reference/activity-records/create-an-activity-record).\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060activity_record:read-write\u0060, \u0060activity_configuration:read\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "tags": [
           "Activity records"
         ],
@@ -34029,6 +34054,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -36056,12 +36095,23 @@
                             }
                           },
                           "description": "A record type with an attribute \u0060api_slug\u0060 as the key, and an array of value objects as the values."
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -49664,7 +49714,7 @@
       },
       "put": {
         "summary": "Upsert a list entry by parent",
-        "description": "Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the \u0022MULTIPLE_MATCH_RESULTS\u0022 error. When writing to multi-select attributes, all values will be either created or deleted as necessary to match the list of values supplied in the request body.\n\nRequired scopes: \u0060list_entry:read-write\u0060, \u0060list_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the \u0022MULTIPLE_MATCH_RESULTS\u0022 error.\n\nRequired scopes: \u0060list_entry:read-write\u0060, \u0060list_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "tags": [
           "Entries"
         ],
@@ -49686,6 +49736,20 @@
             "required": true,
             "name": "list",
             "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
+            "in": "query"
           }
         ],
         "requestBody": {
@@ -51747,6 +51811,16 @@
                               }
                             ]
                           }
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+                          "example": "created"
                         }
                       },
                       "required": [
@@ -51754,7 +51828,8 @@
                         "parent_record_id",
                         "parent_object",
                         "created_at",
-                        "entry_values"
+                        "entry_values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -77915,7 +77990,7 @@
       },
       "put": {
         "summary": "Upsert a person record",
-        "description": "Use this endpoint to create or update person records, using a matching attribute to search for existing People (for example the \u0060email_addresses\u0060 attribute). If a person is found with the same value for the matching attribute, that person will be updated. If no person with the same value for the matching attribute is found, a new person will be created instead. If you would like to avoid matching, please use the Create person endpoint.\n\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update person records, using a matching attribute to search for existing People (for example the \u0060email_addresses\u0060 attribute). If a person is found with the same value for the matching attribute, that person will be updated. If no person with the same value for the matching attribute is found, a new person will be created instead. If you would like to avoid matching, please use the Create person endpoint.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "tags": [
           "People"
         ],
@@ -77936,6 +78011,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -81644,13 +81733,24 @@
                               }
                             ]
                           }
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
                         "web_url",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -97863,7 +97963,7 @@
       },
       "put": {
         "summary": "Upsert a company record",
-        "description": "Use this endpoint to create or update company records, using a matching attribute to search for existing companies (for example, the \u0060domains\u0060 attribute). If a company is found with the same value for the matching attribute, that company will be updated. If no company with the same value for the matching attribute is found, a new company will be created instead. If you would like to avoid matching, please use the Create company endpoint.\n\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update company records, using a matching attribute to search for existing companies (for example, the \u0060domains\u0060 attribute). If a company is found with the same value for the matching attribute, that company will be updated. If no company with the same value for the matching attribute is found, a new company will be created instead. If you would like to avoid matching, please use the Create company endpoint.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "tags": [
           "Companies"
         ],
@@ -97884,6 +97984,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -102278,13 +102392,24 @@
                               }
                             ]
                           }
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
                         "web_url",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -115482,7 +115607,7 @@
       },
       "put": {
         "summary": "Upsert a user record",
-        "description": "Use this endpoint to create or update user records, using a matching attribute to search for existing users (for example the \u0060primary_email_address\u0060 attribute). If a user is found with the same value for the matching attribute, that user will be updated, otherwise a new user will be created instead. If the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update user records, using a matching attribute to search for existing users (for example the \u0060primary_email_address\u0060 attribute). If a user is found with the same value for the matching attribute, that user will be updated, otherwise a new user will be created instead.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "tags": [
           "Users"
         ],
@@ -115503,6 +115628,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -117499,13 +117638,24 @@
                               }
                             ]
                           }
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
                         "web_url",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -122824,7 +122974,7 @@
     "/v2/objects/deals/records": {
       "put": {
         "summary": "Upsert a deal record",
-        "description": "Use this endpoint to create or update deal records, using a matching attribute to search for existing deals. By default, deals do not have a unique attribute, so we recommend that you add your own attribute with a unique constraint and use it as the matching attribute. A non-unique matching attribute also works, but a value that matches more than one deal is rejected. If a deal is found with the same value for the matching attribute, that deal will be updated, otherwise a new deal will be created instead. If the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update deal records, using a matching attribute to search for existing deals. By default, deals do not have a unique attribute, so we recommend that you add your own attribute with a unique constraint and use it as the matching attribute. A non-unique matching attribute also works, but a value that matches more than one deal is rejected. If a deal is found with the same value for the matching attribute, that deal will be updated, otherwise a new deal will be created instead.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "tags": [
           "Deals"
         ],
@@ -122845,6 +122995,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -125145,13 +125309,24 @@
                               }
                             ]
                           }
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
                         "web_url",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -134439,7 +134614,7 @@
     "/v2/objects/workspaces/records": {
       "put": {
         "summary": "Upsert a workspace record",
-        "description": "Use this endpoint to create or update workspace records, using a matching attribute to search for existing workspaces (for example the \u0060workspace_id\u0060 attribute). If a workspace is found with the same value for the matching attribute, that workspace will be updated, otherwise a new workspace will be created instead. If the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update workspace records, using a matching attribute to search for existing workspaces (for example the \u0060workspace_id\u0060 attribute). If a workspace is found with the same value for the matching attribute, that workspace will be updated, otherwise a new workspace will be created instead.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "tags": [
           "Workspaces"
         ],
@@ -134460,6 +134635,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -136538,13 +136727,24 @@
                               }
                             ]
                           }
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
                         "web_url",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },

@@ -2257,7 +2257,7 @@
           "Records"
         ],
         "summary": "Upsert a record",
-        "description": "Use this endpoint to create or update people, companies and other records. A matching attribute is used to search for existing records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create record endpoint](/rest-api/endpoint-reference/records/create-a-record).\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update people, companies and other records. A matching attribute is used to search for existing records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create record endpoint](/rest-api/endpoint-reference/records/create-a-record).\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PutV2ObjectsByObjectValueRecords",
         "parameters": [
           {
@@ -2278,6 +2278,13 @@
               "type": "string",
               "description": "The ID or slug of the attribute to use to check if a record already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. We recommend a unique attribute, such as a domain, an email address or an ID from your own system.",
               "example": "41252299-f8c7-4b5e-99c9-4ff8321d2f96"
+            }
+          },
+          {
+            "name": "multiselect_values",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutV2ObjectsByObjectValueRecordsMultiselectValuesParameter"
             }
           }
         ],
@@ -3514,7 +3521,7 @@
           "Activity records"
         ],
         "summary": "Upsert an activity record",
-        "description": "Use this endpoint to create or update an activity record. A matching attribute is used to search for existing activity records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create activity record endpoint](/rest-api/endpoint-reference/activity-records/create-an-activity-record).\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060activity_record:read-write\u0060, \u0060activity_configuration:read\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update an activity record. A matching attribute is used to search for existing activity records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create activity record endpoint](/rest-api/endpoint-reference/activity-records/create-an-activity-record).\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060activity_record:read-write\u0060, \u0060activity_configuration:read\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PutV2ActivitiesByActivityRecords",
         "parameters": [
           {
@@ -3535,6 +3542,13 @@
               "type": "string",
               "description": "The ID or slug of the attribute to use to check if an activity record already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. We recommend a unique attribute, such as a domain, an email address or an ID from your own system.",
               "example": "41252299-f8c7-4b5e-99c9-4ff8321d2f96"
+            }
+          },
+          {
+            "name": "multiselect_values",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutV2ActivitiesByActivityRecordsMultiselectValuesParameter"
             }
           }
         ],
@@ -4982,7 +4996,7 @@
           "Entries"
         ],
         "summary": "Upsert a list entry by parent",
-        "description": "Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the \u0022MULTIPLE_MATCH_RESULTS\u0022 error. When writing to multi-select attributes, all values will be either created or deleted as necessary to match the list of values supplied in the request body.\n\nRequired scopes: \u0060list_entry:read-write\u0060, \u0060list_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the \u0022MULTIPLE_MATCH_RESULTS\u0022 error.\n\nRequired scopes: \u0060list_entry:read-write\u0060, \u0060list_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PutV2ListsByListEntries",
         "parameters": [
           {
@@ -4993,6 +5007,13 @@
               "type": "string",
               "description": "A UUID or slug of the list the list entry belongs to.",
               "example": "33ebdbe9-e529-47c9-b894-0ba25e9c15c0"
+            }
+          },
+          {
+            "name": "multiselect_values",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutV2ListsByListEntriesMultiselectValuesParameter"
             }
           }
         ],
@@ -8772,7 +8793,7 @@
           "People"
         ],
         "summary": "Upsert a person record",
-        "description": "Use this endpoint to create or update person records, using a matching attribute to search for existing People (for example the \u0060email_addresses\u0060 attribute). If a person is found with the same value for the matching attribute, that person will be updated. If no person with the same value for the matching attribute is found, a new person will be created instead. If you would like to avoid matching, please use the Create person endpoint.\n\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update person records, using a matching attribute to search for existing People (for example the \u0060email_addresses\u0060 attribute). If a person is found with the same value for the matching attribute, that person will be updated. If no person with the same value for the matching attribute is found, a new person will be created instead. If you would like to avoid matching, please use the Create person endpoint.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PutV2ObjectsPeopleRecords",
         "parameters": [
           {
@@ -8783,6 +8804,13 @@
               "type": "string",
               "description": "The ID or slug of the attribute to use to check if a person already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. For person records, \u0060email_addresses\u0060 is the only unique attribute.",
               "example": "email_addresses"
+            }
+          },
+          {
+            "name": "multiselect_values",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutV2ObjectsPeopleRecordsMultiselectValuesParameter"
             }
           }
         ],
@@ -9365,7 +9393,7 @@
           "Companies"
         ],
         "summary": "Upsert a company record",
-        "description": "Use this endpoint to create or update company records, using a matching attribute to search for existing companies (for example, the \u0060domains\u0060 attribute). If a company is found with the same value for the matching attribute, that company will be updated. If no company with the same value for the matching attribute is found, a new company will be created instead. If you would like to avoid matching, please use the Create company endpoint.\n\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update company records, using a matching attribute to search for existing companies (for example, the \u0060domains\u0060 attribute). If a company is found with the same value for the matching attribute, that company will be updated. If no company with the same value for the matching attribute is found, a new company will be created instead. If you would like to avoid matching, please use the Create company endpoint.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PutV2ObjectsCompaniesRecords",
         "parameters": [
           {
@@ -9376,6 +9404,13 @@
               "type": "string",
               "description": "The ID or slug of the attribute to use to check if a company already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. For company records, \u0060domains\u0060 is the only unique attribute.",
               "example": "domains"
+            }
+          },
+          {
+            "name": "multiselect_values",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutV2ObjectsCompaniesRecordsMultiselectValuesParameter"
             }
           }
         ],
@@ -9958,7 +9993,7 @@
           "Users"
         ],
         "summary": "Upsert a user record",
-        "description": "Use this endpoint to create or update user records, using a matching attribute to search for existing users (for example the \u0060primary_email_address\u0060 attribute). If a user is found with the same value for the matching attribute, that user will be updated, otherwise a new user will be created instead. If the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update user records, using a matching attribute to search for existing users (for example the \u0060primary_email_address\u0060 attribute). If a user is found with the same value for the matching attribute, that user will be updated, otherwise a new user will be created instead.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PutV2ObjectsUsersRecords",
         "parameters": [
           {
@@ -9969,6 +10004,13 @@
               "type": "string",
               "description": "The ID or slug of the attribute to use to check if a user already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. For user records, you can use \u0060primary_email_address\u0060 or \u0060user_id\u0060, or any other matchable attribute.",
               "example": "primary_email_address"
+            }
+          },
+          {
+            "name": "multiselect_values",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutV2ObjectsUsersRecordsMultiselectValuesParameter"
             }
           }
         ],
@@ -10413,7 +10455,7 @@
           "Deals"
         ],
         "summary": "Upsert a deal record",
-        "description": "Use this endpoint to create or update deal records, using a matching attribute to search for existing deals. By default, deals do not have a unique attribute, so we recommend that you add your own attribute with a unique constraint and use it as the matching attribute. A non-unique matching attribute also works, but a value that matches more than one deal is rejected. If a deal is found with the same value for the matching attribute, that deal will be updated, otherwise a new deal will be created instead. If the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update deal records, using a matching attribute to search for existing deals. By default, deals do not have a unique attribute, so we recommend that you add your own attribute with a unique constraint and use it as the matching attribute. A non-unique matching attribute also works, but a value that matches more than one deal is rejected. If a deal is found with the same value for the matching attribute, that deal will be updated, otherwise a new deal will be created instead.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PutV2ObjectsDealsRecords",
         "parameters": [
           {
@@ -10424,6 +10466,13 @@
               "type": "string",
               "description": "The ID or slug of the attribute to use to check if a deal already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. There is no unique attribute on deals by default, so we recommend that you add your own.",
               "example": "custom_deal_attribute"
+            }
+          },
+          {
+            "name": "multiselect_values",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutV2ObjectsDealsRecordsMultiselectValuesParameter"
             }
           }
         ],
@@ -11006,7 +11055,7 @@
           "Workspaces"
         ],
         "summary": "Upsert a workspace record",
-        "description": "Use this endpoint to create or update workspace records, using a matching attribute to search for existing workspaces (for example the \u0060workspace_id\u0060 attribute). If a workspace is found with the same value for the matching attribute, that workspace will be updated, otherwise a new workspace will be created instead. If the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Use this endpoint to create or update workspace records, using a matching attribute to search for existing workspaces (for example the \u0060workspace_id\u0060 attribute). If a workspace is found with the same value for the matching attribute, that workspace will be updated, otherwise a new workspace will be created instead.\n\nRequired scopes: \u0060record_permission:read-write\u0060, \u0060object_configuration:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PutV2ObjectsWorkspacesRecords",
         "parameters": [
           {
@@ -11017,6 +11066,13 @@
               "type": "string",
               "description": "The ID or slug of the attribute to use to check if a workspace already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. For workspace records, you can use \u0060workspace_id\u0060 or any other matchable attribute.",
               "example": "workspace_id"
+            }
+          },
+          {
+            "name": "multiselect_values",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutV2ObjectsWorkspacesRecordsMultiselectValuesParameter"
             }
           }
         ],
@@ -40626,7 +40682,8 @@
           "id",
           "created_at",
           "web_url",
-          "values"
+          "values",
+          "upsert_result"
         ],
         "type": "object",
         "properties": {
@@ -40646,6 +40703,9 @@
           },
           "values": {
             "$ref": "#/components/schemas/PutV2ObjectsByObjectValueRecords200ResponseDataValues"
+          },
+          "upsert_result": {
+            "$ref": "#/components/schemas/PutV2ObjectsByObjectValueRecords200ResponseDataUpsertResult"
           }
         }
       },
@@ -40938,7 +40998,8 @@
         "required": [
           "id",
           "created_at",
-          "values"
+          "values",
+          "upsert_result"
         ],
         "type": "object",
         "properties": {
@@ -40952,6 +41013,9 @@
           },
           "values": {
             "$ref": "#/components/schemas/PutV2ActivitiesByActivityRecords200ResponseDataValues"
+          },
+          "upsert_result": {
+            "$ref": "#/components/schemas/PutV2ActivitiesByActivityRecords200ResponseDataUpsertResult"
           }
         }
       },
@@ -41379,7 +41443,8 @@
           "parent_record_id",
           "parent_object",
           "created_at",
-          "entry_values"
+          "entry_values",
+          "upsert_result"
         ],
         "type": "object",
         "properties": {
@@ -41404,6 +41469,9 @@
           },
           "entry_values": {
             "$ref": "#/components/schemas/PutV2ListsByListEntries200ResponseDataEntryValues"
+          },
+          "upsert_result": {
+            "$ref": "#/components/schemas/PutV2ListsByListEntries200ResponseDataUpsertResult"
           }
         }
       },
@@ -42554,7 +42622,8 @@
           "id",
           "created_at",
           "web_url",
-          "values"
+          "values",
+          "upsert_result"
         ],
         "type": "object",
         "properties": {
@@ -42574,6 +42643,9 @@
           },
           "values": {
             "$ref": "#/components/schemas/PutV2ObjectsPeopleRecords200ResponseDataValues"
+          },
+          "upsert_result": {
+            "$ref": "#/components/schemas/PutV2ObjectsPeopleRecords200ResponseDataUpsertResult"
           }
         }
       },
@@ -42785,7 +42857,8 @@
           "id",
           "created_at",
           "web_url",
-          "values"
+          "values",
+          "upsert_result"
         ],
         "type": "object",
         "properties": {
@@ -42805,6 +42878,9 @@
           },
           "values": {
             "$ref": "#/components/schemas/PutV2ObjectsCompaniesRecords200ResponseDataValues"
+          },
+          "upsert_result": {
+            "$ref": "#/components/schemas/PutV2ObjectsCompaniesRecords200ResponseDataUpsertResult"
           }
         }
       },
@@ -43009,7 +43085,8 @@
           "id",
           "created_at",
           "web_url",
-          "values"
+          "values",
+          "upsert_result"
         ],
         "type": "object",
         "properties": {
@@ -43029,6 +43106,9 @@
           },
           "values": {
             "$ref": "#/components/schemas/PutV2ObjectsUsersRecords200ResponseDataValues"
+          },
+          "upsert_result": {
+            "$ref": "#/components/schemas/PutV2ObjectsUsersRecords200ResponseDataUpsertResult"
           }
         }
       },
@@ -43150,7 +43230,8 @@
           "id",
           "created_at",
           "web_url",
-          "values"
+          "values",
+          "upsert_result"
         ],
         "type": "object",
         "properties": {
@@ -43170,6 +43251,9 @@
           },
           "values": {
             "$ref": "#/components/schemas/PutV2ObjectsDealsRecords200ResponseDataValues"
+          },
+          "upsert_result": {
+            "$ref": "#/components/schemas/PutV2ObjectsDealsRecords200ResponseDataUpsertResult"
           }
         }
       },
@@ -43382,7 +43466,8 @@
           "id",
           "created_at",
           "web_url",
-          "values"
+          "values",
+          "upsert_result"
         ],
         "type": "object",
         "properties": {
@@ -43402,6 +43487,9 @@
           },
           "values": {
             "$ref": "#/components/schemas/PutV2ObjectsWorkspacesRecords200ResponseDataValues"
+          },
+          "upsert_result": {
+            "$ref": "#/components/schemas/PutV2ObjectsWorkspacesRecords200ResponseDataUpsertResult"
           }
         }
       },
@@ -241818,12 +241906,68 @@
           ]
         }
       },
+      "PutV2ObjectsByObjectValueRecords200ResponseDataUpsertResult": {
+        "enum": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "type": "string",
+        "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsByObjectValueRecords200ResponseDataUpsertResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
+            }
+          ]
+        }
+      },
       "PutV2ObjectsByObjectValueRecordsByRecordIdAttributesByAttributeValuesRequestDataReplaceHistory": {
         "enum": [
           true
         ],
         "type": "boolean",
         "description": "Must be \u0060true\u0060. Acknowledges that this request replaces the attribute\u0027s entire value history, destroying every value it currently has, including values not present in this request."
+      },
+      "PutV2ActivitiesByActivityRecords200ResponseDataUpsertResult": {
+        "enum": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "type": "string",
+        "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "PutV2ActivitiesByActivityRecords200ResponseDataUpsertResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
+            }
+          ]
+        }
       },
       "PostV2ListsRequestDataWorkspaceAccess": {
         "enum": [
@@ -241929,6 +242073,34 @@
             {
               "value": "kanban",
               "name": "Kanban"
+            }
+          ]
+        }
+      },
+      "PutV2ListsByListEntries200ResponseDataUpsertResult": {
+        "enum": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "type": "string",
+        "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "PutV2ListsByListEntries200ResponseDataUpsertResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
             }
           ]
         }
@@ -242270,6 +242442,146 @@
             {
               "value": "inactive",
               "name": "Inactive"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsPeopleRecords200ResponseDataUpsertResult": {
+        "enum": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "type": "string",
+        "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsPeopleRecords200ResponseDataUpsertResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsCompaniesRecords200ResponseDataUpsertResult": {
+        "enum": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "type": "string",
+        "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsCompaniesRecords200ResponseDataUpsertResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsUsersRecords200ResponseDataUpsertResult": {
+        "enum": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "type": "string",
+        "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsUsersRecords200ResponseDataUpsertResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsDealsRecords200ResponseDataUpsertResult": {
+        "enum": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "type": "string",
+        "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsDealsRecords200ResponseDataUpsertResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsWorkspacesRecords200ResponseDataUpsertResult": {
+        "enum": [
+          "created",
+          "updated",
+          "unchanged"
+        ],
+        "type": "string",
+        "description": "Whether the upsert created a new resource (\u0060created\u0060), updated an existing one (\u0060updated\u0060), or matched an existing one that already had the supplied values (\u0060unchanged\u0060).",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsWorkspacesRecords200ResponseDataUpsertResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
             }
           ]
         }
@@ -308833,6 +309145,75 @@
           ]
         }
       },
+      "PutV2ObjectsByObjectValueRecordsMultiselectValuesParameter": {
+        "enum": [
+          "replace",
+          "add"
+        ],
+        "type": "string",
+        "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+        "example": "add",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsByObjectValueRecordsMultiselectValuesParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "add",
+              "name": "Add"
+            }
+          ]
+        }
+      },
+      "PutV2ActivitiesByActivityRecordsMultiselectValuesParameter": {
+        "enum": [
+          "replace",
+          "add"
+        ],
+        "type": "string",
+        "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+        "example": "add",
+        "x-ms-enum": {
+          "name": "PutV2ActivitiesByActivityRecordsMultiselectValuesParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "add",
+              "name": "Add"
+            }
+          ]
+        }
+      },
+      "PutV2ListsByListEntriesMultiselectValuesParameter": {
+        "enum": [
+          "replace",
+          "add"
+        ],
+        "type": "string",
+        "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+        "example": "add",
+        "x-ms-enum": {
+          "name": "PutV2ListsByListEntriesMultiselectValuesParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "add",
+              "name": "Add"
+            }
+          ]
+        }
+      },
       "GetV2TasksSortParameter": {
         "enum": [
           "created_at:asc",
@@ -308921,6 +309302,121 @@
             {
               "value": "microsoft-onedrive",
               "name": "MicrosoftOnedrive"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsPeopleRecordsMultiselectValuesParameter": {
+        "enum": [
+          "replace",
+          "add"
+        ],
+        "type": "string",
+        "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+        "example": "add",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsPeopleRecordsMultiselectValuesParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "add",
+              "name": "Add"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsCompaniesRecordsMultiselectValuesParameter": {
+        "enum": [
+          "replace",
+          "add"
+        ],
+        "type": "string",
+        "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+        "example": "add",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsCompaniesRecordsMultiselectValuesParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "add",
+              "name": "Add"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsUsersRecordsMultiselectValuesParameter": {
+        "enum": [
+          "replace",
+          "add"
+        ],
+        "type": "string",
+        "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+        "example": "add",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsUsersRecordsMultiselectValuesParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "add",
+              "name": "Add"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsDealsRecordsMultiselectValuesParameter": {
+        "enum": [
+          "replace",
+          "add"
+        ],
+        "type": "string",
+        "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+        "example": "add",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsDealsRecordsMultiselectValuesParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "add",
+              "name": "Add"
+            }
+          ]
+        }
+      },
+      "PutV2ObjectsWorkspacesRecordsMultiselectValuesParameter": {
+        "enum": [
+          "replace",
+          "add"
+        ],
+        "type": "string",
+        "description": "How to write values to multiselect attributes when an existing resource is updated. \u0060replace\u0060 (the default) creates or deletes values as necessary to match the list of supplied values. \u0060add\u0060 creates the supplied values that do not already exist and keeps all existing values. With \u0060add\u0060, an empty list does not remove values. Both options give the same result when a new resource is created.",
+        "example": "add",
+        "x-ms-enum": {
+          "name": "PutV2ObjectsWorkspacesRecordsMultiselectValuesParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "add",
+              "name": "Add"
             }
           ]
         }

@@ -41,7 +41,7 @@ namespace Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EntriesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/lists/{list}/entries", pathParameters)
+        public EntriesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/lists/{list}/entries{?multiselect_values*}", pathParameters)
         {
         }
         /// <summary>
@@ -49,7 +49,7 @@ namespace Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EntriesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/lists/{list}/entries", rawUrl)
+        public EntriesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/lists/{list}/entries{?multiselect_values*}", rawUrl)
         {
         }
         /// <summary>
@@ -84,7 +84,7 @@ namespace Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries
             return await RequestAdapter.SendAsync<global::Soenneker.Attio.OpenApiClient.Models.PostV2ListsByListEntries200Response>(requestInfo, global::Soenneker.Attio.OpenApiClient.Models.PostV2ListsByListEntries200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the &quot;MULTIPLE_MATCH_RESULTS&quot; error. When writing to multi-select attributes, all values will be either created or deleted as necessary to match the list of values supplied in the request body.Required scopes: `list_entry:read-write`, `list_configuration:read`.Supported token levels: `workspace`, `user`.
+        /// Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the &quot;MULTIPLE_MATCH_RESULTS&quot; error.Required scopes: `list_entry:read-write`, `list_configuration:read`.Supported token levels: `workspace`, `user`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -95,11 +95,11 @@ namespace Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries
         /// <exception cref="global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries404Response">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200Response?> PutAsync(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200Response?> PutAsync(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesRequest body, Action<RequestConfiguration<global::Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries.EntriesRequestBuilder.EntriesRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200Response> PutAsync(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntries200Response> PutAsync(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesRequest body, Action<RequestConfiguration<global::Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries.EntriesRequestBuilder.EntriesRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -137,18 +137,18 @@ namespace Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries
             return requestInfo;
         }
         /// <summary>
-        /// Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the &quot;MULTIPLE_MATCH_RESULTS&quot; error. When writing to multi-select attributes, all values will be either created or deleted as necessary to match the list of values supplied in the request body.Required scopes: `list_entry:read-write`, `list_configuration:read`.Supported token levels: `workspace`, `user`.
+        /// Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the &quot;MULTIPLE_MATCH_RESULTS&quot; error.Required scopes: `list_entry:read-write`, `list_configuration:read`.Supported token levels: `workspace`, `user`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesRequest body, Action<RequestConfiguration<global::Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries.EntriesRequestBuilder.EntriesRequestBuilderPutQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesRequest body, Action<RequestConfiguration<global::Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries.EntriesRequestBuilder.EntriesRequestBuilderPutQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -166,6 +166,17 @@ namespace Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries
         public global::Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries.EntriesRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Attio.OpenApiClient.V2.Lists.Item.Entries.EntriesRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the &quot;MULTIPLE_MATCH_RESULTS&quot; error.Required scopes: `list_entry:read-write`, `list_configuration:read`.Supported token levels: `workspace`, `user`.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EntriesRequestBuilderPutQueryParameters 
+        {
+            #pragma warning disable CS1591
+            [QueryParameter("multiselect_values")]
+            public global::Soenneker.Attio.OpenApiClient.Models.PutV2ListsByListEntriesMultiselectValuesParameter? MultiselectValues { get; set; }
+            #pragma warning restore CS1591
         }
     }
 }
