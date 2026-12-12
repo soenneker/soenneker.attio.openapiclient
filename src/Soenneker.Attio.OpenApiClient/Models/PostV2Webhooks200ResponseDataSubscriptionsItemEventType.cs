@@ -55,6 +55,26 @@ namespace Soenneker.Attio.OpenApiClient.Models
         #pragma warning disable CS1591
         CommentDeleted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "file.created")]
+        #pragma warning disable CS1591
+        FileCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "file.updated")]
+        #pragma warning disable CS1591
+        FileUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "file.linked")]
+        #pragma warning disable CS1591
+        FileLinked,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "file.unlinked")]
+        #pragma warning disable CS1591
+        FileUnlinked,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "file.deleted")]
+        #pragma warning disable CS1591
+        FileDeleted,
+        #pragma warning restore CS1591
         [EnumMember(Value = "list.created")]
         #pragma warning disable CS1591
         ListCreated,

@@ -25408,6 +25408,201 @@
           ]
         }
       },
+      "WebhooksFileCreatedRequest": {
+        "required": [
+          "webhook_id",
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "The ID of the webhook that triggered this delivery.",
+            "format": "uuid",
+            "example": "23e42eaf-323a-41da-b5bb-fd67eebda553"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhooksFileCreatedRequestEventsItem"
+            },
+            "description": "An array of webhook events. Currently, each delivery contains exactly one event, but this may change in the future to support batching."
+          }
+        },
+        "description": "This event is fired whenever a file or folder is created in Attio. Uploading a file with the same name as an existing file in the same folder replaces it, which fires a \u0060file.deleted\u0060 event for the old file followed by a \u0060file.created\u0060 event for the new one. Connected files and folders fire \u0060file.linked\u0060 instead.",
+        "example": {
+          "webhook_id": "23e42eaf-323a-41da-b5bb-fd67eebda553",
+          "events": [
+            {
+              "event_type": "file.created",
+              "id": {
+                "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+                "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+              },
+              "actor": {
+                "type": "workspace-member",
+                "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+              }
+            }
+          ]
+        }
+      },
+      "WebhooksFileUpdatedRequest": {
+        "required": [
+          "webhook_id",
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "The ID of the webhook that triggered this delivery.",
+            "format": "uuid",
+            "example": "23e42eaf-323a-41da-b5bb-fd67eebda553"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhooksFileUpdatedRequestEventsItem"
+            },
+            "description": "An array of webhook events. Currently, each delivery contains exactly one event, but this may change in the future to support batching."
+          }
+        },
+        "description": "This event is fired whenever a file or folder stored in Attio is renamed. Connected files and folders do not fire this event.",
+        "example": {
+          "webhook_id": "23e42eaf-323a-41da-b5bb-fd67eebda553",
+          "events": [
+            {
+              "event_type": "file.updated",
+              "id": {
+                "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+                "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+              },
+              "actor": {
+                "type": "workspace-member",
+                "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+              }
+            }
+          ]
+        }
+      },
+      "WebhooksFileLinkedRequest": {
+        "required": [
+          "webhook_id",
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "The ID of the webhook that triggered this delivery.",
+            "format": "uuid",
+            "example": "23e42eaf-323a-41da-b5bb-fd67eebda553"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhooksFileLinkedRequestEventsItem"
+            },
+            "description": "An array of webhook events. Currently, each delivery contains exactly one event, but this may change in the future to support batching."
+          }
+        },
+        "description": "This event is fired whenever a connected file or folder from an external storage provider, such as Google Drive, is added to a record. Changes made in the external storage provider, and files and folders inside a connected folder, do not fire events.",
+        "example": {
+          "webhook_id": "23e42eaf-323a-41da-b5bb-fd67eebda553",
+          "events": [
+            {
+              "event_type": "file.linked",
+              "id": {
+                "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+                "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+              },
+              "actor": {
+                "type": "workspace-member",
+                "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+              }
+            }
+          ]
+        }
+      },
+      "WebhooksFileUnlinkedRequest": {
+        "required": [
+          "webhook_id",
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "The ID of the webhook that triggered this delivery.",
+            "format": "uuid",
+            "example": "23e42eaf-323a-41da-b5bb-fd67eebda553"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhooksFileUnlinkedRequestEventsItem"
+            },
+            "description": "An array of webhook events. Currently, each delivery contains exactly one event, but this may change in the future to support batching."
+          }
+        },
+        "description": "This event is fired whenever a connected file or folder is removed from a record. The file itself is not deleted from the external storage provider.",
+        "example": {
+          "webhook_id": "23e42eaf-323a-41da-b5bb-fd67eebda553",
+          "events": [
+            {
+              "event_type": "file.unlinked",
+              "id": {
+                "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+                "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+              },
+              "actor": {
+                "type": "workspace-member",
+                "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+              }
+            }
+          ]
+        }
+      },
+      "WebhooksFileDeletedRequest": {
+        "required": [
+          "webhook_id",
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "The ID of the webhook that triggered this delivery.",
+            "format": "uuid",
+            "example": "23e42eaf-323a-41da-b5bb-fd67eebda553"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhooksFileDeletedRequestEventsItem"
+            },
+            "description": "An array of webhook events. Currently, each delivery contains exactly one event, but this may change in the future to support batching."
+          }
+        },
+        "description": "This event is fired whenever a file or folder stored in Attio is deleted. Deleting a folder fires one event for the folder and one for every file and folder inside it.",
+        "example": {
+          "webhook_id": "23e42eaf-323a-41da-b5bb-fd67eebda553",
+          "events": [
+            {
+              "event_type": "file.deleted",
+              "id": {
+                "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+                "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+              },
+              "actor": {
+                "type": "workspace-member",
+                "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+              }
+            }
+          ]
+        }
+      },
       "WebhooksListCreatedRequest": {
         "required": [
           "webhook_id",
@@ -44212,6 +44407,161 @@
           "record_id": "bf071e1f-6035-429d-b874-d83ea64ea13b",
           "list_id": "33ebdbe9-e529-47c9-b894-0ba25e9c15c0",
           "entry_id": "2e6e29ea-c4e0-4f44-842d-78a891f8c156",
+          "actor": {
+            "type": "workspace-member",
+            "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+          }
+        }
+      },
+      "WebhooksFileCreatedRequestEventsItem": {
+        "required": [
+          "event_type",
+          "id",
+          "actor"
+        ],
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "$ref": "#/components/schemas/FileCreatedEventType"
+          },
+          "id": {
+            "$ref": "#/components/schemas/WebhooksFileCreatedRequestEventsItemId"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/WebhooksFileCreatedRequestEventsItemActor"
+          }
+        },
+        "description": "This event is fired whenever a file or folder is created in Attio. Uploading a file with the same name as an existing file in the same folder replaces it, which fires a \u0060file.deleted\u0060 event for the old file followed by a \u0060file.created\u0060 event for the new one. Connected files and folders fire \u0060file.linked\u0060 instead.",
+        "example": {
+          "event_type": "file.created",
+          "id": {
+            "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+            "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          },
+          "actor": {
+            "type": "workspace-member",
+            "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+          }
+        }
+      },
+      "WebhooksFileUpdatedRequestEventsItem": {
+        "required": [
+          "event_type",
+          "id",
+          "actor"
+        ],
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "$ref": "#/components/schemas/FileUpdatedEventType"
+          },
+          "id": {
+            "$ref": "#/components/schemas/WebhooksFileUpdatedRequestEventsItemId"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/WebhooksFileUpdatedRequestEventsItemActor"
+          }
+        },
+        "description": "This event is fired whenever a file or folder stored in Attio is renamed. Connected files and folders do not fire this event.",
+        "example": {
+          "event_type": "file.updated",
+          "id": {
+            "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+            "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          },
+          "actor": {
+            "type": "workspace-member",
+            "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+          }
+        }
+      },
+      "WebhooksFileLinkedRequestEventsItem": {
+        "required": [
+          "event_type",
+          "id",
+          "actor"
+        ],
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "$ref": "#/components/schemas/FileLinkedEventType"
+          },
+          "id": {
+            "$ref": "#/components/schemas/WebhooksFileLinkedRequestEventsItemId"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/WebhooksFileLinkedRequestEventsItemActor"
+          }
+        },
+        "description": "This event is fired whenever a connected file or folder from an external storage provider, such as Google Drive, is added to a record. Changes made in the external storage provider, and files and folders inside a connected folder, do not fire events.",
+        "example": {
+          "event_type": "file.linked",
+          "id": {
+            "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+            "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          },
+          "actor": {
+            "type": "workspace-member",
+            "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+          }
+        }
+      },
+      "WebhooksFileUnlinkedRequestEventsItem": {
+        "required": [
+          "event_type",
+          "id",
+          "actor"
+        ],
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "$ref": "#/components/schemas/FileUnlinkedEventType"
+          },
+          "id": {
+            "$ref": "#/components/schemas/WebhooksFileUnlinkedRequestEventsItemId"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/WebhooksFileUnlinkedRequestEventsItemActor"
+          }
+        },
+        "description": "This event is fired whenever a connected file or folder is removed from a record. The file itself is not deleted from the external storage provider.",
+        "example": {
+          "event_type": "file.unlinked",
+          "id": {
+            "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+            "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          },
+          "actor": {
+            "type": "workspace-member",
+            "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+          }
+        }
+      },
+      "WebhooksFileDeletedRequestEventsItem": {
+        "required": [
+          "event_type",
+          "id",
+          "actor"
+        ],
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "$ref": "#/components/schemas/FileDeletedEventType"
+          },
+          "id": {
+            "$ref": "#/components/schemas/WebhooksFileDeletedRequestEventsItemId"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/WebhooksFileDeletedRequestEventsItemActor"
+          }
+        },
+        "description": "This event is fired whenever a file or folder stored in Attio is deleted. Deleting a folder fires one event for the folder and one for every file and folder inside it.",
+        "example": {
+          "event_type": "file.deleted",
+          "id": {
+            "workspace_id": "14beef7a-99f7-4534-a87e-70b564330a4c",
+            "file_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          },
           "actor": {
             "type": "workspace-member",
             "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
@@ -66124,6 +66474,196 @@
           },
           "type": {
             "$ref": "#/components/schemas/WebhooksCommentDeletedRequestEventsItemActorType"
+          }
+        },
+        "example": {
+          "type": "workspace-member",
+          "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+        }
+      },
+      "WebhooksFileCreatedRequestEventsItemId": {
+        "required": [
+          "workspace_id",
+          "file_id"
+        ],
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the workspace.",
+            "format": "uuid"
+          },
+          "file_id": {
+            "type": "string",
+            "description": "The ID of the created file or folder.",
+            "format": "uuid"
+          }
+        }
+      },
+      "WebhooksFileCreatedRequestEventsItemActor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An ID to identify the actor."
+          },
+          "type": {
+            "$ref": "#/components/schemas/WebhooksFileCreatedRequestEventsItemActorType"
+          }
+        },
+        "example": {
+          "type": "workspace-member",
+          "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+        }
+      },
+      "WebhooksFileUpdatedRequestEventsItemId": {
+        "required": [
+          "workspace_id",
+          "file_id"
+        ],
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the workspace.",
+            "format": "uuid"
+          },
+          "file_id": {
+            "type": "string",
+            "description": "The ID of the updated file or folder.",
+            "format": "uuid"
+          }
+        }
+      },
+      "WebhooksFileUpdatedRequestEventsItemActor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An ID to identify the actor."
+          },
+          "type": {
+            "$ref": "#/components/schemas/WebhooksFileUpdatedRequestEventsItemActorType"
+          }
+        },
+        "example": {
+          "type": "workspace-member",
+          "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+        }
+      },
+      "WebhooksFileLinkedRequestEventsItemId": {
+        "required": [
+          "workspace_id",
+          "file_id"
+        ],
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the workspace.",
+            "format": "uuid"
+          },
+          "file_id": {
+            "type": "string",
+            "description": "The ID of the linked file or folder.",
+            "format": "uuid"
+          }
+        }
+      },
+      "WebhooksFileLinkedRequestEventsItemActor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An ID to identify the actor."
+          },
+          "type": {
+            "$ref": "#/components/schemas/WebhooksFileLinkedRequestEventsItemActorType"
+          }
+        },
+        "example": {
+          "type": "workspace-member",
+          "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+        }
+      },
+      "WebhooksFileUnlinkedRequestEventsItemId": {
+        "required": [
+          "workspace_id",
+          "file_id"
+        ],
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the workspace.",
+            "format": "uuid"
+          },
+          "file_id": {
+            "type": "string",
+            "description": "The ID of the unlinked file or folder.",
+            "format": "uuid"
+          }
+        }
+      },
+      "WebhooksFileUnlinkedRequestEventsItemActor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An ID to identify the actor."
+          },
+          "type": {
+            "$ref": "#/components/schemas/WebhooksFileUnlinkedRequestEventsItemActorType"
+          }
+        },
+        "example": {
+          "type": "workspace-member",
+          "id": "50cf242c-7fa3-4cad-87d0-75b1af71c57b"
+        }
+      },
+      "WebhooksFileDeletedRequestEventsItemId": {
+        "required": [
+          "workspace_id",
+          "file_id"
+        ],
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the workspace.",
+            "format": "uuid"
+          },
+          "file_id": {
+            "type": "string",
+            "description": "The ID of the deleted file or folder.",
+            "format": "uuid"
+          }
+        }
+      },
+      "WebhooksFileDeletedRequestEventsItemActor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An ID to identify the actor."
+          },
+          "type": {
+            "$ref": "#/components/schemas/WebhooksFileDeletedRequestEventsItemActorType"
           }
         },
         "example": {
@@ -242778,6 +243318,86 @@
           ]
         }
       },
+      "FileCreatedEventType": {
+        "enum": [
+          "file.created"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "FileCreatedEventType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "file.created",
+              "name": "FileCreated"
+            }
+          ]
+        }
+      },
+      "FileUpdatedEventType": {
+        "enum": [
+          "file.updated"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "FileUpdatedEventType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "file.updated",
+              "name": "FileUpdated"
+            }
+          ]
+        }
+      },
+      "FileLinkedEventType": {
+        "enum": [
+          "file.linked"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "FileLinkedEventType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "file.linked",
+              "name": "FileLinked"
+            }
+          ]
+        }
+      },
+      "FileUnlinkedEventType": {
+        "enum": [
+          "file.unlinked"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "FileUnlinkedEventType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "file.unlinked",
+              "name": "FileUnlinked"
+            }
+          ]
+        }
+      },
+      "FileDeletedEventType": {
+        "enum": [
+          "file.deleted"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "FileDeletedEventType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "file.deleted",
+              "name": "FileDeleted"
+            }
+          ]
+        }
+      },
       "ListCreatedEventType": {
         "enum": [
           "list.created"
@@ -261635,6 +262255,11 @@
           "comment.resolved",
           "comment.unresolved",
           "comment.deleted",
+          "file.created",
+          "file.updated",
+          "file.linked",
+          "file.unlinked",
+          "file.deleted",
           "list.created",
           "list.updated",
           "list.deleted",
@@ -261712,6 +262337,26 @@
             {
               "value": "comment.deleted",
               "name": "CommentDeleted"
+            },
+            {
+              "value": "file.created",
+              "name": "FileCreated"
+            },
+            {
+              "value": "file.updated",
+              "name": "FileUpdated"
+            },
+            {
+              "value": "file.linked",
+              "name": "FileLinked"
+            },
+            {
+              "value": "file.unlinked",
+              "name": "FileUnlinked"
+            },
+            {
+              "value": "file.deleted",
+              "name": "FileDeleted"
             },
             {
               "value": "list.created",
@@ -261818,6 +262463,11 @@
           "comment.resolved",
           "comment.unresolved",
           "comment.deleted",
+          "file.created",
+          "file.updated",
+          "file.linked",
+          "file.unlinked",
+          "file.deleted",
           "list.created",
           "list.updated",
           "list.deleted",
@@ -261895,6 +262545,26 @@
             {
               "value": "comment.deleted",
               "name": "CommentDeleted"
+            },
+            {
+              "value": "file.created",
+              "name": "FileCreated"
+            },
+            {
+              "value": "file.updated",
+              "name": "FileUpdated"
+            },
+            {
+              "value": "file.linked",
+              "name": "FileLinked"
+            },
+            {
+              "value": "file.unlinked",
+              "name": "FileUnlinked"
+            },
+            {
+              "value": "file.deleted",
+              "name": "FileDeleted"
             },
             {
               "value": "list.created",
@@ -262001,6 +262671,11 @@
           "comment.resolved",
           "comment.unresolved",
           "comment.deleted",
+          "file.created",
+          "file.updated",
+          "file.linked",
+          "file.unlinked",
+          "file.deleted",
           "list.created",
           "list.updated",
           "list.deleted",
@@ -262078,6 +262753,26 @@
             {
               "value": "comment.deleted",
               "name": "CommentDeleted"
+            },
+            {
+              "value": "file.created",
+              "name": "FileCreated"
+            },
+            {
+              "value": "file.updated",
+              "name": "FileUpdated"
+            },
+            {
+              "value": "file.linked",
+              "name": "FileLinked"
+            },
+            {
+              "value": "file.unlinked",
+              "name": "FileUnlinked"
+            },
+            {
+              "value": "file.deleted",
+              "name": "FileDeleted"
             },
             {
               "value": "list.created",
@@ -262184,6 +262879,11 @@
           "comment.resolved",
           "comment.unresolved",
           "comment.deleted",
+          "file.created",
+          "file.updated",
+          "file.linked",
+          "file.unlinked",
+          "file.deleted",
           "list.created",
           "list.updated",
           "list.deleted",
@@ -262261,6 +262961,26 @@
             {
               "value": "comment.deleted",
               "name": "CommentDeleted"
+            },
+            {
+              "value": "file.created",
+              "name": "FileCreated"
+            },
+            {
+              "value": "file.updated",
+              "name": "FileUpdated"
+            },
+            {
+              "value": "file.linked",
+              "name": "FileLinked"
+            },
+            {
+              "value": "file.unlinked",
+              "name": "FileUnlinked"
+            },
+            {
+              "value": "file.deleted",
+              "name": "FileDeleted"
             },
             {
               "value": "list.created",
@@ -262367,6 +263087,11 @@
           "comment.resolved",
           "comment.unresolved",
           "comment.deleted",
+          "file.created",
+          "file.updated",
+          "file.linked",
+          "file.unlinked",
+          "file.deleted",
           "list.created",
           "list.updated",
           "list.deleted",
@@ -262444,6 +263169,26 @@
             {
               "value": "comment.deleted",
               "name": "CommentDeleted"
+            },
+            {
+              "value": "file.created",
+              "name": "FileCreated"
+            },
+            {
+              "value": "file.updated",
+              "name": "FileUpdated"
+            },
+            {
+              "value": "file.linked",
+              "name": "FileLinked"
+            },
+            {
+              "value": "file.unlinked",
+              "name": "FileUnlinked"
+            },
+            {
+              "value": "file.deleted",
+              "name": "FileDeleted"
             },
             {
               "value": "list.created",
@@ -262550,6 +263295,11 @@
           "comment.resolved",
           "comment.unresolved",
           "comment.deleted",
+          "file.created",
+          "file.updated",
+          "file.linked",
+          "file.unlinked",
+          "file.deleted",
           "list.created",
           "list.updated",
           "list.deleted",
@@ -262627,6 +263377,26 @@
             {
               "value": "comment.deleted",
               "name": "CommentDeleted"
+            },
+            {
+              "value": "file.created",
+              "name": "FileCreated"
+            },
+            {
+              "value": "file.updated",
+              "name": "FileUpdated"
+            },
+            {
+              "value": "file.linked",
+              "name": "FileLinked"
+            },
+            {
+              "value": "file.unlinked",
+              "name": "FileUnlinked"
+            },
+            {
+              "value": "file.deleted",
+              "name": "FileDeleted"
             },
             {
               "value": "list.created",
@@ -263118,6 +263888,181 @@
         "description": "The type of actor. [Read more information on actor types here](/docs/actors).",
         "x-ms-enum": {
           "name": "WebhooksCommentDeletedRequestEventsItemActorType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api-token",
+              "name": "ApiToken"
+            },
+            {
+              "value": "workspace-member",
+              "name": "WorkspaceMember"
+            },
+            {
+              "value": "system",
+              "name": "System"
+            },
+            {
+              "value": "app",
+              "name": "App"
+            }
+          ]
+        }
+      },
+      "WebhooksFileCreatedRequestEventsItemActorType": {
+        "enum": [
+          "api-token",
+          "workspace-member",
+          "system",
+          "app"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The type of actor. [Read more information on actor types here](/docs/actors).",
+        "x-ms-enum": {
+          "name": "WebhooksFileCreatedRequestEventsItemActorType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api-token",
+              "name": "ApiToken"
+            },
+            {
+              "value": "workspace-member",
+              "name": "WorkspaceMember"
+            },
+            {
+              "value": "system",
+              "name": "System"
+            },
+            {
+              "value": "app",
+              "name": "App"
+            }
+          ]
+        }
+      },
+      "WebhooksFileUpdatedRequestEventsItemActorType": {
+        "enum": [
+          "api-token",
+          "workspace-member",
+          "system",
+          "app"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The type of actor. [Read more information on actor types here](/docs/actors).",
+        "x-ms-enum": {
+          "name": "WebhooksFileUpdatedRequestEventsItemActorType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api-token",
+              "name": "ApiToken"
+            },
+            {
+              "value": "workspace-member",
+              "name": "WorkspaceMember"
+            },
+            {
+              "value": "system",
+              "name": "System"
+            },
+            {
+              "value": "app",
+              "name": "App"
+            }
+          ]
+        }
+      },
+      "WebhooksFileLinkedRequestEventsItemActorType": {
+        "enum": [
+          "api-token",
+          "workspace-member",
+          "system",
+          "app"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The type of actor. [Read more information on actor types here](/docs/actors).",
+        "x-ms-enum": {
+          "name": "WebhooksFileLinkedRequestEventsItemActorType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api-token",
+              "name": "ApiToken"
+            },
+            {
+              "value": "workspace-member",
+              "name": "WorkspaceMember"
+            },
+            {
+              "value": "system",
+              "name": "System"
+            },
+            {
+              "value": "app",
+              "name": "App"
+            }
+          ]
+        }
+      },
+      "WebhooksFileUnlinkedRequestEventsItemActorType": {
+        "enum": [
+          "api-token",
+          "workspace-member",
+          "system",
+          "app"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The type of actor. [Read more information on actor types here](/docs/actors).",
+        "x-ms-enum": {
+          "name": "WebhooksFileUnlinkedRequestEventsItemActorType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api-token",
+              "name": "ApiToken"
+            },
+            {
+              "value": "workspace-member",
+              "name": "WorkspaceMember"
+            },
+            {
+              "value": "system",
+              "name": "System"
+            },
+            {
+              "value": "app",
+              "name": "App"
+            }
+          ]
+        }
+      },
+      "WebhooksFileDeletedRequestEventsItemActorType": {
+        "enum": [
+          "api-token",
+          "workspace-member",
+          "system",
+          "app"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The type of actor. [Read more information on actor types here](/docs/actors).",
+        "x-ms-enum": {
+          "name": "WebhooksFileDeletedRequestEventsItemActorType",
           "modelAsString": false,
           "values": [
             {
@@ -336586,6 +337531,151 @@
         "x-mint": {
           "metadata": {
             "title": "Comment deleted"
+          }
+        }
+      }
+    },
+    "file.created": {
+      "post": {
+        "tags": [
+          "File events"
+        ],
+        "summary": "file.created",
+        "description": "This event is fired whenever a file or folder is created in Attio. Uploading a file with the same name as an existing file in the same folder replaces it, which fires a \u0060file.deleted\u0060 event for the old file followed by a \u0060file.created\u0060 event for the new one. Connected files and folders fire \u0060file.linked\u0060 instead.",
+        "operationId": "WebhooksFileCreated",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhooksFileCreatedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully"
+          }
+        },
+        "x-mint": {
+          "metadata": {
+            "title": "File created"
+          }
+        }
+      }
+    },
+    "file.updated": {
+      "post": {
+        "tags": [
+          "File events"
+        ],
+        "summary": "file.updated",
+        "description": "This event is fired whenever a file or folder stored in Attio is renamed. Connected files and folders do not fire this event.",
+        "operationId": "WebhooksFileUpdated",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhooksFileUpdatedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully"
+          }
+        },
+        "x-mint": {
+          "metadata": {
+            "title": "File updated"
+          }
+        }
+      }
+    },
+    "file.linked": {
+      "post": {
+        "tags": [
+          "File events"
+        ],
+        "summary": "file.linked",
+        "description": "This event is fired whenever a connected file or folder from an external storage provider, such as Google Drive, is added to a record. Changes made in the external storage provider, and files and folders inside a connected folder, do not fire events.",
+        "operationId": "WebhooksFileLinked",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhooksFileLinkedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully"
+          }
+        },
+        "x-mint": {
+          "metadata": {
+            "title": "File linked"
+          }
+        }
+      }
+    },
+    "file.unlinked": {
+      "post": {
+        "tags": [
+          "File events"
+        ],
+        "summary": "file.unlinked",
+        "description": "This event is fired whenever a connected file or folder is removed from a record. The file itself is not deleted from the external storage provider.",
+        "operationId": "WebhooksFileUnlinked",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhooksFileUnlinkedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully"
+          }
+        },
+        "x-mint": {
+          "metadata": {
+            "title": "File unlinked"
+          }
+        }
+      }
+    },
+    "file.deleted": {
+      "post": {
+        "tags": [
+          "File events"
+        ],
+        "summary": "file.deleted",
+        "description": "This event is fired whenever a file or folder stored in Attio is deleted. Deleting a folder fires one event for the folder and one for every file and folder inside it.",
+        "operationId": "WebhooksFileDeleted",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhooksFileDeletedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully"
+          }
+        },
+        "x-mint": {
+          "metadata": {
+            "title": "File deleted"
           }
         }
       }
