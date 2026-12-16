@@ -12269,7 +12269,14 @@
             ]
           }
         ],
-        "description": "A slug or ID of an attribute of the view\u0027s object, or an array that follows record references. The array starts with a slug or ID of an attribute of the view\u0027s object. Each later item is an \u0060{object, attribute}\u0060 pair. Use a slug or ID, not an array, for a single attribute. Responses use IDs only."
+        "description": "A slug or ID of an attribute of the view\u0027s object, or an array that follows record references. The array starts with a slug or ID of an attribute of the view\u0027s object. Each later item is an \u0060{object, attribute}\u0060 pair. Use a slug or ID, not an array, for a single attribute. Responses use IDs only.",
+        "example": [
+          "company",
+          {
+            "object": "companies",
+            "attribute": "name"
+          }
+        ]
       },
       "ViewFilterCondition": {
         "title": "Condition",
@@ -14297,7 +14304,14 @@
             ]
           }
         ],
-        "description": "The status attribute whose statuses are the columns of the board, on the view\u0027s object or on the parent record of a list entry. \u0060null\u0060 when none is set yet."
+        "description": "The status attribute whose statuses are the columns of the board, on the view\u0027s object or on the parent record of a list entry. \u0060null\u0060 when none is set yet.",
+        "example": [
+          "company",
+          {
+            "object": "companies",
+            "attribute": "name"
+          }
+        ]
       },
       "ListViewWithDefinitionAllOf2KanbanAggregation": {
         "required": [
@@ -338531,7 +338545,14 @@
           ]
         }
       ],
-      "description": "The status attribute whose statuses are the columns of the board, on the view\u0027s object or on the parent record of a list entry. \u0060null\u0060 when none is set yet."
+      "description": "The status attribute whose statuses are the columns of the board, on the view\u0027s object or on the parent record of a list entry. \u0060null\u0060 when none is set yet.",
+      "example": [
+        "company",
+        {
+          "object": "companies",
+          "attribute": "name"
+        }
+      ]
     },
     "NoteTagsItemOneOf1": {
       "required": [
