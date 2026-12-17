@@ -2,7 +2,7 @@
   "descriptionHash": "8EC37159904A550F61F8302DEAF0EAF03C368D5F45BABF0B901CB2A4BA42101CBCD2E47C55F482360C24ADD855EF3ADFD93F807109370E5F07909E6019F9EF71",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "AttioOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Attio.OpenApiClient",
