@@ -7946,7 +7946,7 @@
           "Files"
         ],
         "summary": "List files",
-        "description": "Lists internal files, externally connected files and folders for a specific record. Use the \u0060object\u0060 and \u0060record_id\u0060 query parameters to specify the record. Optional query parameters may be provided to filter results by storage provider or parent folder.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060, \u0060file:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Lists internal files, externally connected files and folders for a specific record. Use the \u0060object\u0060 and \u0060record_id\u0060 query parameters to specify the record. Optional query parameters may be provided to filter results by storage provider or parent folder.\n\nRequired scopes: \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060, \u0060file:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "GetV2Files",
         "parameters": [
           {
@@ -8026,19 +8026,14 @@
               "file:read"
             ]
           }
-        ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        }
+        ]
       },
       "post": {
         "tags": [
           "Files"
         ],
         "summary": "Create a folder",
-        "description": "Creates a native folder entry or a connected file/folder entry on an object record.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060file:read-write\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Creates a native folder entry or a connected file/folder entry on an object record.\n\nRequired scopes: \u0060file:read-write\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PostV2Files",
         "requestBody": {
           "content": {
@@ -8070,12 +8065,7 @@
               "record_permission:read"
             ]
           }
-        ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        }
+        ]
       }
     },
     "/v2/files/upload": {
@@ -8084,7 +8074,7 @@
           "Files"
         ],
         "summary": "Upload a file",
-        "description": "Uploads a file to native Attio storage for a record. Send multipart/form-data with a single binary field named \u0060file\u0060 together with the body fields \u0060object\u0060, \u0060record_id\u0060, and optional \u0060parent_folder_id\u0060. Maximum file size is 50 MB.\n\nThis endpoint is rate limited to 1 request per second.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060file:read-write\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Uploads a file to native Attio storage for a record. Send multipart/form-data with a single binary field named \u0060file\u0060 together with the body fields \u0060object\u0060, \u0060record_id\u0060, and optional \u0060parent_folder_id\u0060. Maximum file size is 50 MB.\n\nThis endpoint is rate limited to 1 request per second.\n\nRequired scopes: \u0060file:read-write\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "PostV2FilesUpload",
         "requestBody": {
           "content": {
@@ -8137,12 +8127,7 @@
               "record_permission:read"
             ]
           }
-        ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        }
+        ]
       }
     },
     "/v2/files/{fileId}": {
@@ -8151,7 +8136,7 @@
           "Files"
         ],
         "summary": "Get a file",
-        "description": "Get a single file entry by ID.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060file:read\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Get a single file entry by ID.\n\nRequired scopes: \u0060file:read\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "GetV2FilesByFileId",
         "parameters": [
           {
@@ -8196,19 +8181,14 @@
               "record_permission:read"
             ]
           }
-        ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        }
+        ]
       },
       "delete": {
         "tags": [
           "Files"
         ],
         "summary": "Delete a file",
-        "description": "Delete a single file by ID. Deleting a folder will delete all of its descendants.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060file:read-write\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Delete a single file by ID. Deleting a folder will delete all of its descendants.\n\nRequired scopes: \u0060file:read-write\u0060, \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "DeleteV2FilesByFileId",
         "parameters": [
           {
@@ -8253,12 +8233,7 @@
               "record_permission:read"
             ]
           }
-        ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        }
+        ]
       }
     },
     "/v2/files/{fileId}/download": {
@@ -8267,7 +8242,7 @@
           "Files"
         ],
         "summary": "Download a file",
-        "description": "Downloads a file by redirecting to a signed URL.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060, \u0060file:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
+        "description": "Downloads a file by redirecting to a signed URL.\n\nRequired scopes: \u0060object_configuration:read\u0060, \u0060record_permission:read\u0060, \u0060file:read\u0060.\n\nSupported token levels: \u0060workspace\u0060, \u0060user\u0060.",
         "operationId": "GetV2FilesByFileIdDownload",
         "parameters": [
           {
@@ -8300,12 +8275,7 @@
               "file:read"
             ]
           }
-        ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        }
+        ]
       }
     },
     "/v2/webhooks": {
