@@ -8,40 +8,92 @@ using System;
 namespace Soenneker.Attio.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf1"/>, <see cref="global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf2"/>, <see cref="global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf3"/>
+    /// A condition, or a group of filters of which all (`and`) or at least one (`or`) must match.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ObjectViewWithDefinitionAllOf2Filter : IComposedTypeWrapper, IParsable
-    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
-        // Preserve ambiguous union payloads without inventing a discriminator.
-        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
-        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
-        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+    public partial class ObjectViewWithDefinitionAllOf2Filter : IAdditionalDataHolder, IParsable
+    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
+        // Track explicitly assigned nulls separately from absent properties.
+        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf1"/></summary>
+        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
+        {
+            if (parseNode.GetChildNode("and") is null) { _explicitNullValueAnd = default!; _explicitNullProperties?.Remove("and"); }
+            else if (parseNode.GetChildNode("and") is { } nullNodeAnd && nullNodeAnd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) And = null;
+            if (parseNode.GetChildNode("attribute") is null) { _explicitNullValueAttribute = default!; _explicitNullProperties?.Remove("attribute"); }
+            else if (parseNode.GetChildNode("attribute") is { } nullNodeAttribute && nullNodeAttribute.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Attribute = null;
+            if (parseNode.GetChildNode("field") is null) { _explicitNullValueField = default!; _explicitNullProperties?.Remove("field"); }
+            else if (parseNode.GetChildNode("field") is { } nullNodeField && nullNodeField.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Field = null;
+            if (parseNode.GetChildNode("op") is null) { _explicitNullValueOp = default!; _explicitNullProperties?.Remove("op"); }
+            else if (parseNode.GetChildNode("op") is { } nullNodeOp && nullNodeOp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Op = null;
+            if (parseNode.GetChildNode("or") is null) { _explicitNullValueOr = default!; _explicitNullProperties?.Remove("or"); }
+            else if (parseNode.GetChildNode("or") is { } nullNodeOr && nullNodeOr.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Or = null;
+            if (parseNode.GetChildNode("value") is null) { _explicitNullValueValue = default!; _explicitNullProperties?.Remove("value"); }
+            else if (parseNode.GetChildNode("value") is { } nullNodeValue && nullNodeValue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Value = null;
+        }
+
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The and property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf1? ObjectViewWithDefinitionAllOf2FilterOneOf1 { get; set; }
+        public List<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter>? And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; AdditionalData?.Remove("and"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
+        private List<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter>? _explicitNullValueAnd = default!;
 #nullable restore
 #else
-        public global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf1 ObjectViewWithDefinitionAllOf2FilterOneOf1 { get; set; }
+        public List<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter> And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; AdditionalData?.Remove("and"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
+        private List<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter> _explicitNullValueAnd = default!;
 #endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf2"/></summary>
+        /// <summary>A slug or ID of an attribute of the view&apos;s object, or an array that follows record references. The array starts with a slug or ID of an attribute of the view&apos;s object. Each later item is an `{object, attribute}` pair. Use a slug or ID, not an array, for a single attribute. Responses use IDs only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf2? ObjectViewWithDefinitionAllOf2FilterOneOf2 { get; set; }
+        public global::Soenneker.Attio.OpenApiClient.Models.ViewAttributePath? Attribute { get => _explicitNullValueAttribute; set { _explicitNullValueAttribute = value; AdditionalData?.Remove("attribute"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attribute"); else _explicitNullProperties?.Remove("attribute"); } }
+        private global::Soenneker.Attio.OpenApiClient.Models.ViewAttributePath? _explicitNullValueAttribute = default!;
 #nullable restore
 #else
-        public global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf2 ObjectViewWithDefinitionAllOf2FilterOneOf2 { get; set; }
+        public global::Soenneker.Attio.OpenApiClient.Models.ViewAttributePath Attribute { get => _explicitNullValueAttribute; set { _explicitNullValueAttribute = value; AdditionalData?.Remove("attribute"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attribute"); else _explicitNullProperties?.Remove("attribute"); } }
+        private global::Soenneker.Attio.OpenApiClient.Models.ViewAttributePath _explicitNullValueAttribute = default!;
 #endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf3"/></summary>
+        /// <summary>The field of the attribute. If omitted, the default field of the attribute type is used.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf3? ObjectViewWithDefinitionAllOf2FilterOneOf3 { get; set; }
+        public string? Field { get => _explicitNullValueField; set { _explicitNullValueField = value; AdditionalData?.Remove("field"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field"); else _explicitNullProperties?.Remove("field"); } }
+        private string? _explicitNullValueField = default!;
 #nullable restore
 #else
-        public global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf3 ObjectViewWithDefinitionAllOf2FilterOneOf3 { get; set; }
+        public string Field { get => _explicitNullValueField; set { _explicitNullValueField = value; AdditionalData?.Remove("field"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field"); else _explicitNullProperties?.Remove("field"); } }
+        private string _explicitNullValueField = default!;
 #endif
+        /// <summary>The operator. `in` takes a non-empty array and matches when one `eq` condition with one of its values matches. Responses never contain `in`.</summary>
+        public global::Soenneker.Attio.OpenApiClient.Models.ViewFilterConditionOp? Op { get => _explicitNullValueOp; set { _explicitNullValueOp = value; AdditionalData?.Remove("op"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("op"); else _explicitNullProperties?.Remove("op"); } }
+        private global::Soenneker.Attio.OpenApiClient.Models.ViewFilterConditionOp? _explicitNullValueOp = default!;
+        /// <summary>The or property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter>? Or { get => _explicitNullValueOr; set { _explicitNullValueOr = value; AdditionalData?.Remove("or"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("or"); else _explicitNullProperties?.Remove("or"); } }
+        private List<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter>? _explicitNullValueOr = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter> Or { get => _explicitNullValueOr; set { _explicitNullValueOr = value; AdditionalData?.Remove("or"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("or"); else _explicitNullProperties?.Remove("or"); } }
+        private List<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter> _explicitNullValueOr = default!;
+#endif
+        /// <summary>The value. Its shape depends on the attribute type, the field and the operator:| Attribute type | Field | Operators | Value || --- | --- | --- | --- || `text` | `value` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string || `text` | `value` (default) | `empty`, `not_empty` | No value || `number` | `value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number || `number` | `value` (default) | `empty`, `not_empty` | No value || `rating` | `value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number || `rating` | `value` (default) | `empty`, `not_empty` | No value || `checkbox` | `value` (default) | `eq` | `true` or `false` || `select` | `option` (default) | `eq`, `not_eq`, `lt`, `gt` | A select option ID or title || `select` | `option` (default) | `empty`, `not_empty` | No value || `status` | `status` (default) | `eq`, `not_eq` | A status ID or title || `status` | `status` (default) | `entered`, `not_entered` | `{&quot;status&quot;: &lt;status ID or title&gt;}` with exactly one of `after` or `before`, each an ISO 8601 timestamp or `{&quot;relative&quot;: &lt;ISO 8601 duration&gt;}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` || `status` | `status` (default) | `empty`, `not_empty` | No value || `actor-reference` | `referenced_actor_id` (default) | `eq`, `not_eq` | A workspace member ID, or `{&quot;current_member&quot;: true}` || `actor-reference` | `referenced_actor_id` (default) | `empty`, `not_empty` | No value || `actor-reference` | `referenced_actor_type` | `eq`, `not_eq` | An actor type, such as `workspace-member` or `api-token` || `actor-reference` | `referenced_actor_team_id` | `eq`, `not_eq` | A team ID || `currency` | `currency_value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number || `currency` | `currency_value` (default) | `empty`, `not_empty` | No value || `date` | `value` (default) | `eq`, `not_eq` | A date in the format `YYYY-MM-DD` || `date` | `value` (default) | `lt`, `gt` | A date in the format `YYYY-MM-DD`, or `{&quot;relative&quot;: &lt;ISO 8601 duration&gt;}` with one unit of years, months, weeks or days, e.g. `-P30D` || `date` | `value` (default) | `empty`, `not_empty` | No value || `timestamp` | `value` (default) | `eq`, `not_eq` | An ISO 8601 timestamp || `timestamp` | `value` (default) | `lt`, `gt` | An ISO 8601 timestamp, or `{&quot;relative&quot;: &lt;ISO 8601 duration&gt;}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` || `timestamp` | `value` (default) | `empty`, `not_empty` | No value || `record-reference` | `target_record_id` (default) | `eq`, `not_eq` | `{&quot;target_object&quot;: &lt;object slug or ID&gt;, &quot;target_record_id&quot;: &lt;record ID&gt;}` || `record-reference` | `target_object` | `eq`, `not_eq` | An object slug or ID || `record-reference` | `target_record_id` (default) | `empty`, `not_empty` | No value || `interaction` | `interacted_at` (default) | `lt`, `gt` | An ISO 8601 timestamp, or `{&quot;relative&quot;: &lt;ISO 8601 duration&gt;}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` || `interaction` | `interacted_at` (default) | `empty`, `not_empty` | No value || `interaction` | `owner_member_id` | `eq`, `not_eq` | A workspace member ID, or `{&quot;current_member&quot;: true}` || `interaction` | `owner_member_id` | `empty`, `not_empty` | No value || `interaction` | `referenced_actor_team_id` | `eq`, `not_eq` | A team ID || `location` | `locality` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string || `location` | `locality` | `empty`, `not_empty` | No value || `location` | `region` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string || `location` | `region` | `empty`, `not_empty` | No value || `location` | `postcode` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string || `location` | `postcode` | `empty`, `not_empty` | No value || `location` | `country_code` | `eq`, `not_eq` | An ISO 3166-1 alpha-2 country code || `location` | `country_code` | `empty`, `not_empty` | No value || `domain` | `domain` (default) | `eq`, `not_eq` | A domain or URL, e.g. `example.com` || `domain` | `domain` (default) | `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string || `domain` | `domain` (default) | `empty`, `not_empty` | No value || `email-address` | `email_address` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string || `email-address` | `email_address` (default) | `empty`, `not_empty` | No value || `email-address` | `email_domain` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string || `phone-number` | `phone_number` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string || `phone-number` | `phone_number` (default) | `empty`, `not_empty` | No value || `phone-number` | `country_code` | `eq`, `not_eq` | An ISO 3166-1 alpha-2 country code || `phone-number` | `country_code` | `empty`, `not_empty` | No value || `personal-name` | `full_name` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string || `personal-name` | `full_name` (default) | `empty`, `not_empty` | No value || `personal-name` | `first_name` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string || `personal-name` | `first_name` | `empty`, `not_empty` | No value || `personal-name` | `last_name` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string || `personal-name` | `last_name` | `empty`, `not_empty` | No value |</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private UntypedNode? _explicitNullValueValue = default!;
+#nullable restore
+#else
+        public UntypedNode Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private UntypedNode _explicitNullValueValue = default!;
+#endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2Filter"/> and sets the default values.
+        /// </summary>
+        public ObjectViewWithDefinitionAllOf2Filter()
+        {
+            AdditionalData = new Dictionary<string, object>();
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,36 +102,7 @@ namespace Soenneker.Attio.OpenApiClient.Models
         public static global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2Filter CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2Filter();
-            if("ObjectViewWithDefinitionAllOf2FilterOneOf1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("ObjectViewWithDefinitionAllOf2FilterOneOf2".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("ObjectViewWithDefinitionAllOf2FilterOneOf3".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            
-            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14444(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14450(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14457(unionPayload) } : null;
-            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
-            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
-            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
-            int matchingUnionBranches = 0;
-            if (matchesUnionBranch0 != false) matchingUnionBranches++;
-            if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            if (matchesUnionBranch2 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.ObjectViewWithDefinitionAllOf2FilterOneOf1 == null && result.ObjectViewWithDefinitionAllOf2FilterOneOf2 == null && result.ObjectViewWithDefinitionAllOf2FilterOneOf3 == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.ObjectViewWithDefinitionAllOf2FilterOneOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf1(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.ObjectViewWithDefinitionAllOf2FilterOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf2(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.ObjectViewWithDefinitionAllOf2FilterOneOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf3(), parseNode);
-            if (result.ObjectViewWithDefinitionAllOf2FilterOneOf1 == null && result.ObjectViewWithDefinitionAllOf2FilterOneOf2 == null && result.ObjectViewWithDefinitionAllOf2FilterOneOf3 == null) result.UnrecognizedValue = unionPayload;
-return result;
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2Filter(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -87,21 +110,15 @@ return result;
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
-
-            if(ObjectViewWithDefinitionAllOf2FilterOneOf1 != null)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
-                return ObjectViewWithDefinitionAllOf2FilterOneOf1.GetFieldDeserializers();
-            }
-            else if(ObjectViewWithDefinitionAllOf2FilterOneOf2 != null)
-            {
-                return ObjectViewWithDefinitionAllOf2FilterOneOf2.GetFieldDeserializers();
-            }
-            else if(ObjectViewWithDefinitionAllOf2FilterOneOf3 != null)
-            {
-                return ObjectViewWithDefinitionAllOf2FilterOneOf3.GetFieldDeserializers();
-            }
-            return new Dictionary<string, Action<IParseNode>>();
+                { "and", n => { And = n.GetCollectionOfObjectValues<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter>(global::Soenneker.Attio.OpenApiClient.Models.ViewFilter.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "attribute", n => { Attribute = n.GetObjectValue<global::Soenneker.Attio.OpenApiClient.Models.ViewAttributePath>(global::Soenneker.Attio.OpenApiClient.Models.ViewAttributePath.CreateFromDiscriminatorValue); } },
+                { "field", n => { Field = n.GetStringValue(); } },
+                { "op", n => { var parsed = n.GetEnumValue<global::Soenneker.Attio.OpenApiClient.Models.ViewFilterConditionOp>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOp = default; _explicitNullProperties?.Remove("op"); AdditionalData["op"] = unknown; } else { Op = parsed; AdditionalData.Remove("op"); } } },
+                { "or", n => { Or = n.GetCollectionOfObjectValues<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter>(global::Soenneker.Attio.OpenApiClient.Models.ViewFilter.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "value", n => { Value = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+            };
         }
         /// <summary>
         /// Serializes information the current object
@@ -109,32 +126,15 @@ return result;
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
-            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (ObjectViewWithDefinitionAllOf2FilterOneOf1 == null && ObjectViewWithDefinitionAllOf2FilterOneOf2 == null && ObjectViewWithDefinitionAllOf2FilterOneOf3 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
-            int selectedUnionBranches = 0;
-            if (ObjectViewWithDefinitionAllOf2FilterOneOf1 != null) selectedUnionBranches++;
-            if (ObjectViewWithDefinitionAllOf2FilterOneOf2 != null) selectedUnionBranches++;
-            if (ObjectViewWithDefinitionAllOf2FilterOneOf3 != null) selectedUnionBranches++;
-            if (ObjectViewWithDefinitionAllOf2FilterOneOf1 != null && selectedUnionBranches == 1) { if (ObjectViewWithDefinitionAllOf2FilterOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, ObjectViewWithDefinitionAllOf2FilterOneOf1); return; }
-            if (ObjectViewWithDefinitionAllOf2FilterOneOf2 != null && selectedUnionBranches == 1) { if (ObjectViewWithDefinitionAllOf2FilterOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, ObjectViewWithDefinitionAllOf2FilterOneOf2); return; }
-            if (ObjectViewWithDefinitionAllOf2FilterOneOf3 != null && selectedUnionBranches == 1) { if (ObjectViewWithDefinitionAllOf2FilterOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, ObjectViewWithDefinitionAllOf2FilterOneOf3); return; }
-
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(ObjectViewWithDefinitionAllOf2FilterOneOf1 != null)
-            {
-                if (ObjectViewWithDefinitionAllOf2FilterOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf1>(null, ObjectViewWithDefinitionAllOf2FilterOneOf1);
-            }
-            else if(ObjectViewWithDefinitionAllOf2FilterOneOf2 != null)
-            {
-                if (ObjectViewWithDefinitionAllOf2FilterOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf2>(null, ObjectViewWithDefinitionAllOf2FilterOneOf2);
-            }
-            else if(ObjectViewWithDefinitionAllOf2FilterOneOf3 != null)
-            {
-                if (ObjectViewWithDefinitionAllOf2FilterOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Attio.OpenApiClient.Models.ObjectViewWithDefinitionAllOf2FilterOneOf3>(null, ObjectViewWithDefinitionAllOf2FilterOneOf3);
-            }
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter>("and", And);
+            writer.WriteObjectValue<global::Soenneker.Attio.OpenApiClient.Models.ViewAttributePath>("attribute", Attribute);
+            writer.WriteStringValue("field", Field);
+            writer.WriteEnumValue<global::Soenneker.Attio.OpenApiClient.Models.ViewFilterConditionOp>("op", Op);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Attio.OpenApiClient.Models.ViewFilter>("or", Or);
+            writer.WriteObjectValue<UntypedNode>("value", Value);
+            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }
